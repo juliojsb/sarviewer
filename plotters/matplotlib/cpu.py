@@ -1,11 +1,11 @@
-#!/usr/bin/env python2
+#!/usr/bin/env python3
 """
 Author        :Julio Sanz
 Website       :www.elarraydejota.com
 Email         :juliojosesb@gmail.com
 Description   :Generate CPU graph from cpu.dat file
-Dependencies  :Python 2.x, matplotlib
-Usage         :python cpu.py
+Dependencies  :Python 3.x, matplotlib
+Usage         :python3 cpu.py
 License       :GPLv3
 """
 
@@ -47,9 +47,9 @@ def generate_graph():
             a = datetime.strptime((row[0]),'%H:%M:%S')
             x.append((a))
             # The remaining columns contain data
-            user_cpu.append(row[2])
-            system_cpu.append(row[4])
-            idle_cpu.append(row[7])
+            user_cpu.append(float(row[2]))
+            system_cpu.append(float(row[4]))
+            idle_cpu.append(float(row[7]))
     
     # Plot lines
     plt.plot(x,user_cpu, label='User %', color='g', antialiased=True)

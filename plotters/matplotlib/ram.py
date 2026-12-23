@@ -1,11 +1,11 @@
-#!/usr/bin/env python2
+#!/usr/bin/env python3
 """
 Author        :Julio Sanz
 Website       :www.elarraydejota.com
 Email         :juliojosesb@gmail.com
 Description   :Generate RAM graph from ram.dat file
-Dependencies  :Python 2.x, matplotlib
-Usage         :python ram.py
+Dependencies  :Python 3.x, matplotlib
+Usage         :python3 ram.py
 License       :GPLv3
 """
 
@@ -48,10 +48,23 @@ def generate_graph():
             a = datetime.strptime((row[0]),'%H:%M:%S')
             x.append((a))
             # The remaining columns contain data
-            free_mem.append(str((int(row[1])/1024)+(int(row[4])/1024)+(int(row[5])/1024)))
-            used_mem.append(str((int(row[2])/1024)-(int(row[4])/1024)-(int(row[5])/1024)))
-            buffer_mem.append(str(int(row[4])/1024))
-            cached_mem.append(str(int(row[5])/1024))
+            free = int(row[1])
+            # Newer sysstat versions add kbavail as the third column
+            offset = 1 if '.' not in row[3] else 0
+            used = int(row[2+offset])
+            used_percent = float(row[3+offset])
+            buffers = int(row[4+offset])
+            cached = int(row[5+offset])
+            # Before sysstat 11.7.4 used memory included buffers and cached, so
+            # used + free = total. Newer versions already exclude them.
+            if used_percent > 0:
+                total = used*100/used_percent
+                if abs(total-used-free) <= total*0.01/used_percent:
+                    used = used-buffers-cached
+            free_mem.append((free+buffers+cached)//1024)
+            used_mem.append(used//1024)
+            buffer_mem.append(buffers//1024)
+            cached_mem.append(cached//1024)
     
     # Plot lines
     plt.plot(x,free_mem, label='Free', color='g', antialiased=True)

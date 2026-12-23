@@ -1,11 +1,11 @@
-#!/usr/bin/env python2
+#!/usr/bin/env python3
 """
 Author        :Julio Sanz
 Website       :www.elarraydejota.com
 Email         :juliojosesb@gmail.com
 Description   :Script to create a graph about swap usage
-Dependencies  :Python 2.x, matplotlib
-Usage         :python swap.py
+Dependencies  :Python 3.x, matplotlib
+Usage         :python3 swap.py
 License       :GPLv3
 """
 
@@ -46,8 +46,8 @@ def generate_graph():
             a = datetime.strptime((row[0]),'%H:%M:%S')
             x.append((a))
             # The remaining columns contain data
-            swap_free.append(str(int(row[1])/1024))
-            swap_used.append(str(int(row[2])/1024))
+            swap_free.append(int(row[1])//1024)
+            swap_used.append(int(row[2])//1024)
             
 
     # Plot lines

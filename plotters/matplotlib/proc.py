@@ -1,11 +1,11 @@
-#!/usr/bin/env python2
+#!/usr/bin/env python3
 """
 Author        :Julio Sanz
 Website       :www.elarraydejota.com
 Email         :juliojosesb@gmail.com
 Description   :Script to create a graph about processes created per second
-Dependencies  :Python 2.x, matplotlib
-Usage         :python proc.py
+Dependencies  :Python 3.x, matplotlib
+Usage         :python3 proc.py
 License       :GPLv3
 """
 
@@ -45,7 +45,7 @@ def generate_graph():
             a = datetime.strptime((row[0]),'%H:%M:%S')
             x.append((a))
             # The remaining columns contain data
-            procs_per_second.append(row[1])
+            procs_per_second.append(float(row[1]))
 
     # Plot lines
     plt.plot(x,procs_per_second, label='Processes created per second', color='r', antialiased=True)

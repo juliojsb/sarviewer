@@ -42,9 +42,26 @@ sar -V
 
 If your current distribution (for example, CentOS 6) doesn't have these versions in repositories by default, you will have to either install the needed package or build from sources.
         
-If you want to generate the graphs using **matplotlib** (in **Python 2.7**) you can install it with **pip**. In case you don't have pip [check the official guide](https://pip.pypa.io/en/stable/installing/#using-linux-package-managers) to install it using your chosen package manager. Once you have pip just:
+If you want to generate the graphs using **matplotlib** you will need **Python 3** and the matplotlib package. The easiest way is to install it using your package manager:
 ```bash
+# Debian & based
+apt-get install python3-matplotlib
+```
+
+If your distribution doesn't provide the package, you can install it with **pip** in a virtual environment:
+```bash
+python3 -m venv ~/sarviewer-venv
+. ~/sarviewer-venv/bin/activate
 pip install matplotlib
+```
+The scripts use the **python3** found in your PATH, so activate the virtual environment before launching them. In a **crontab**, add its *bin* folder to the PATH instead:
+```
+PATH=/home/jota/sarviewer-venv/bin:/usr/local/bin:/usr/bin:/bin
+```
+
+You can check that it is available with:
+```bash
+python3 -c "import matplotlib; print(matplotlib.__version__)"
 ```
 
 * If you are going to use the mail option (to send the graphs via email) you will need **mutt**:

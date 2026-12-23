@@ -1,11 +1,11 @@
-#!/usr/bin/env python2
+#!/usr/bin/env python3
 """
 Author        :Julio Sanz
 Website       :www.elarraydejota.com
 Email         :juliojosesb@gmail.com
 Description   :Script to create a IO transfer (blocks written/read per second) graph
-Dependencies  :Python 2.x, matplotlib
-Usage         :python iotransfer.py
+Dependencies  :Python 3.x, matplotlib
+Usage         :python3 iotransfer.py
 License       :GPLv3
 """
 
@@ -46,8 +46,10 @@ def generate_graph():
             a = datetime.strptime((row[0]),'%H:%M:%S')
             x.append((a))
             # The remaining columns contain data
-            b_read_second.append(row[4])
-            b_written_second.append(row[5])
+            # Since version 12.1.2 sysstat adds dtps before these two columns
+            offset = 1 if len(row) > 6 else 0
+            b_read_second.append(float(row[4+offset]))
+            b_written_second.append(float(row[5+offset]))
             
     # Plot lines
     plt.plot(x,b_read_second, label='Blocks read per second', color='r', antialiased=True)

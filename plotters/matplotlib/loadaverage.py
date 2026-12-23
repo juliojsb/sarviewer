@@ -1,11 +1,11 @@
-#!/usr/bin/env python2
+#!/usr/bin/env python3
 """
 Author        :Julio Sanz
 Website       :www.elarraydejota.com
 Email         :juliojosesb@gmail.com
 Description   :Generate Load Average graph from loadaverage.dat file
-Dependencies  :Python 2.x, matplotlib
-Usage         :python loadaverage.py
+Dependencies  :Python 3.x, matplotlib
+Usage         :python3 loadaverage.py
 License       :GPLv3
 """
 
@@ -47,9 +47,9 @@ def generate_graph():
             a = datetime.strptime((row[0]),'%H:%M:%S')
             x.append((a))
             # The remaining columns contain data
-            m1.append(row[3])
-            m5.append(row[4])
-            m15.append(row[5])
+            m1.append(float(row[3]))
+            m5.append(float(row[4]))
+            m15.append(float(row[5]))
     
     # Plot lines
     plt.plot(x,m1, label='1 min', color='g', antialiased=True)

@@ -1,11 +1,11 @@
-#!/usr/bin/env python2
+#!/usr/bin/env python3
 """
 Author        :Julio Sanz
 Website       :www.elarraydejota.com
 Email         :juliojosesb@gmail.com
 Description   :Generate tasks graph from loadaverage.dat file
-Dependencies  :Python 2.x, matplotlib
-Usage         :python tasks.py
+Dependencies  :Python 3.x, matplotlib
+Usage         :python3 tasks.py
 License       :GPLv3
 """
 
@@ -47,9 +47,9 @@ def generate_graph():
             a = datetime.strptime((row[0]),'%H:%M:%S')
             x.append((a))
             # The remaining columns contain data
-            t_run_queue.append(row[1])
-            t_total.append(row[2])
-            t_blocked.append(row[6])
+            t_run_queue.append(float(row[1]))
+            t_total.append(float(row[2]))
+            t_blocked.append(float(row[6]))
     
     # Plot lines
     plt.plot(x,t_run_queue, label='Tasks in run queue', color='g', antialiased=True)

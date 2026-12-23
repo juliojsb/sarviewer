@@ -1,11 +1,11 @@
-#!/usr/bin/env python2
+#!/usr/bin/env python3
 """
 Author        :Julio Sanz
 Website       :www.elarraydejota.com
 Email         :juliojosesb@gmail.com
 Description   :Generate net interface graph from netinterface.dat file
-Dependencies  :Python 2.x, matplotlib
-Usage         :python netinterface.py
+Dependencies  :Python 3.x, matplotlib
+Usage         :python3 netinterface.py
 License       :GPLv3
 """
 
@@ -46,8 +46,8 @@ def generate_graph():
             a = datetime.strptime((row[0]),'%H:%M:%S')
             x.append((a))
             # The remaining columns contain data
-            r_kb.append(row[4])
-            s_kb.append(row[5])
+            r_kb.append(float(row[4]))
+            s_kb.append(float(row[5]))
     
     # Plot lines
     plt.plot(x,r_kb, label='Kilobytes received per second', color='#009973', antialiased=True)

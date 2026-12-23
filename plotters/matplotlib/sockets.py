@@ -1,11 +1,11 @@
-#!/usr/bin/env python2
+#!/usr/bin/env python3
 """
 Author        :Julio Sanz
 Website       :www.elarraydejota.com
 Email         :juliojosesb@gmail.com
 Description   :Generate sockets graph from sockets.dat file
-Dependencies  :Python 2.x, matplotlib
-Usage         :python sockets.py
+Dependencies  :Python 3.x, matplotlib
+Usage         :python3 sockets.py
 License       :GPLv3
 """
 
@@ -48,10 +48,10 @@ def generate_graph():
             a = datetime.strptime((row[0]),'%H:%M:%S')
             x.append((a))
             # The remaining columns contain data
-            t_tcp.append(str((int(row[2]))+(int(row[6]))))
-            t_tcp_use.append(row[2])
-            t_udp_use.append(row[3])
-            t_tcp_time_wait.append(row[6])
+            t_tcp.append((int(row[2]))+(int(row[6])))
+            t_tcp_use.append(float(row[2]))
+            t_udp_use.append(float(row[3]))
+            t_tcp_time_wait.append(float(row[6]))
     
     # Plot lines
     plt.plot(x,t_tcp, label='Total TCP sockets', color='#ff9933', antialiased=True)
