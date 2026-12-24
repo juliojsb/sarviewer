@@ -17,6 +17,10 @@ The following graphs based on sar data are generated:
 * Network interface statistics (eth0 by default)
 * TCP/UDP sockets
 
+You can generate the graphs as PNG files, or watch them live in the terminal or in a desktop window with [sarlive](#live-graphs-sarlive).
+
+![sarlive on the desktop](screenshots/sarlive-gui.png "Live graphs with sarlive")
+
 ## Requirements
 
 For basic functionality you will need to install **sysstat** and **gnuplot** in your system using your package manager:
@@ -70,6 +74,16 @@ python3 -c "import matplotlib; print(matplotlib.__version__)"
 apt-get install mutt
 # RHEL & based
 yum install mutt
+```
+
+* If you want to see [live graphs](#live-graphs-sarlive) you will need **Python 3.8+**. The desktop version also needs **PyQt6** (or PySide6):
+```bash
+# Debian & Ubuntu
+apt-get install python3-pyqt6
+# Fedora
+dnf install python3-pyqt6
+# Arch
+pacman -S python-pyqt6
 ```
 
 ## Usage
@@ -158,6 +172,103 @@ Please select a sa* file from the listed above: sa15
 # Send graphs statistics from the day before everyday at 23:30
 30 23 * * * /home/jota/scripts/sarviewer/system_data_reader.sh -f sa$(date +\%d -d yesterday) -m example@example.com
 ```
+
+## Live graphs: sarlive
+
+**sarlive** shows the same ten graphs live, while sar is collecting the data, without generating PNG files first. There are two versions:
+
+| Script | Where it runs | Needs |
+|---|---|---|
+| **sarlive.py** | In the terminal, also over SSH | Python 3.8+, sysstat |
+| **sarlive_gui.py** | In a window (GNOME, KDE Plasma and other desktops) | The same, plus PyQt6 or PySide6 |
+
+Neither of them uses gnuplot, matplotlib or the **sarviewer.properties** file. They have been tested with sysstat 12.6.
+
+### sarlive in the terminal
+
+![sarlive in the terminal](screenshots/sarlive.png "sarlive showing the ten graphs in the terminal")
+
+```bash
+# One sample per second
+./sarlive.py
+
+# One sample every 5 seconds
+./sarlive.py -i 5
+
+# Take 60 samples, then stop and keep the graphs on screen
+./sarlive.py -n 60
+
+# Choose the network interface (by default, the one with the default route)
+./sarlive.py -I eth0
+```
+
+It can also read the data already collected by the sar daemon:
+
+```bash
+# List the saved files
+./sarlive.py -l
+
+# Show the data of day 04
+./sarlive.py -f 04
+
+# Show the data of day 04 between 09:00 and 12:00
+./sarlive.py -f 04 -s 09:00 -e 12:00
+```
+
+Keys:
+
+| Key | Action |
+|---|---|
+| `1`-`9`, `0` | Enlarge one graph and show its minimum, average and maximum |
+| `Esc` | Back to all graphs |
+| `c` | Usage of each CPU core |
+| `n` | Next network interface |
+| `+` / `-` | Longer / shorter time span (live data) |
+| `←` / `→` | Pause and inspect earlier samples |
+| `Space` | Pause or resume (sampling continues) |
+| `a` | Scale CPU, memory and swap to their highest value |
+| `Tab` | Next page, when the graphs do not all fit |
+| `h` | Help |
+| `q` | Quit |
+
+![One graph enlarged in the terminal](screenshots/sarlive-enlarged.png "CPU graph enlarged, with minimum, average and maximum")
+
+The terminal must support UTF-8, because the graphs are drawn with braille characters.
+
+### sarlive on the desktop
+
+Keep **sarlive_gui.py** and **sarlive.py** in the same folder, because the desktop version uses the terminal one to read the data.
+
+```bash
+# Open the window with live data
+./sarlive_gui.py
+
+# One sample every 5 seconds
+./sarlive_gui.py -i 5
+
+# Open the data of day 04 collected by the sar daemon
+./sarlive_gui.py -f 04
+
+# Add sarlive to the applications menu of your user, or remove it
+./sarlive_gui.py --install
+./sarlive_gui.py --uninstall
+```
+
+* Move the mouse over a graph to read the values of all the graphs at that moment.
+* Double-click a graph to enlarge it. Press `Esc` to go back.
+* Use the first button of the toolbar (**Live data**) to open a saved day or any other sar file.
+* **Save image** (`Ctrl+S`) saves the visible graphs as a PNG file.
+* `Space` pauses, `C` shows the usage of each CPU core, `A` scales CPU, memory and swap to their highest value, and `F11` switches to full screen.
+* The colors follow the light or dark theme of the desktop.
+
+![One graph enlarged on the desktop](screenshots/sarlive-gui-enlarged.png "CPU graph enlarged, with a dark theme")
+
+### Notes about sarlive
+
+* Live graphs do not need the sar daemon. Saved data does: enable it with `sudo systemctl enable --now sysstat`.
+* When several samples share the same point of a graph, the highest one is shown, so short peaks stay visible.
+* Live data is kept in memory only, up to 7200 samples (2 hours at one sample per second). In the terminal version you can change this limit with `--history`.
+* If the title bar looks wrong on GNOME with Wayland, try `QT_QPA_PLATFORM=xcb ./sarlive_gui.py`.
 
 ## GNUPLOT samples
 
